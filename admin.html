@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cresta Reign Academy CMS</title>
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{font-family:Inter,Arial;background:linear-gradient(135deg,#1E053D,#6B13C3);color:#fff;margin:0;padding:20px;min-height:100vh}
+.card{max-width:860px;margin:24px auto;background:#fff;color:#2A0A52;border-radius:22px;padding:26px;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.logo{width:80px;height:80px;border-radius:50%;object-fit:contain;border:3px solid #FFD700;display:block;margin:auto}
+h2{text-align:center}input,textarea,select{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #E9DFF7;border-radius:12px;font-family:Inter}
+button{background:#6B13C3;color:#fff;border:0;padding:13px 20px;border-radius:999px;font-weight:900;cursor:pointer;margin:4px}
+.gold{background:#FFD700;color:#1E053D}.danger{background:#ff2d55}.green{background:#25D366}
+.post{border:1px solid #eee;border-radius:16px;padding:14px;margin:12px 0}
+.post img{width:100%;height:190px;object-fit:cover;border-radius:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:#F7F0FF;border-radius:16px;padding:16px;text-align:center}.stat b{font-size:28px;display:block}
+</style>
+</head>
+<body>
+
+<div class="card" id="loginCard">
+ <img class="logo" src="img/logo.png" alt="Logo">
+ <h2>Cresta Reign CMS</h2>
+ <p style="text-align:center">Blog, enrolments and admissions admin</p>
+ <input id="pass" type="password" placeholder="Admin password">
+ <button style="width:100%" onclick="login()">Login</button>
+ <p style="text-align:center">Demo password: <b>reign2027</b><br>Change before launch</p>
+ <button class="gold" style="width:100%" onclick="location.href='index.html'">Back to Website</button>
+</div>
+
+<div class="card" id="cms" style="display:none">
+ <img class="logo" src="img/logo.png" alt="Logo">
+ <h2>Admin Dashboard</h2>
+ <div class="stats">
+  <div class="stat"><b id="statPosts">0</b>Blog Articles</div>
+  <div class="stat"><b id="statEnrol">0</b>Enrolments</div>
+  <div class="stat"><b id="statDue">$0</b>Amount Due</div>
+ </div>
+
+ <h3>Push Article to Blog</h3>
+ <input id="title" placeholder="Article title">
+ <textarea id="body" rows="5" placeholder="Article text"></textarea>
+ <div class="grid">
+  <div><label>Image from img folder</label>
+   <select id="imagePick">
+    <option value="img/campus-01.jpg">campus-01</option>
+    <option value="img/campus-02.jpg">campus-02</option>
+    <option value="img/campus-03.jpg">campus-03</option>
+    <option value="img/campus-06.jpg">campus-06</option>
+    <option value="img/sports-day.jpg">sports-day</option>
+    <option value="img/laptop-students.jpg">laptop-students</option>
+    <option value="img/group-activity.jpg">group-activity</option>
+   </select></div>
+  <div><label>Or upload image</label><input id="upload" type="file" accept="image/*"></div>
+ </div>
+ <button class="gold" onclick="publish()">Publish to Website Blog</button>
+ <button onclick="location.href='index.html#blog'">View Blog</button>
+ <button onclick="location.href='index.html'">View Website</button>
+
+ <h3>Published CMS Articles</h3><div id="posts"></div>
+ <h3>Online Enrolments & Invoices</h3><div id="enrols"></div>
+</div>
+
+<script>
+let uploaded='';
+upload.onchange=()=>{
+ if(!upload.files[0])return;
+ const r=new FileReader();r.onload=()=>uploaded=r.result;r.readAsDataURL(upload.files[0]);
+};
+function login(){
+ if(pass.value!=='reign2027')return alert('Wrong password');
+ loginCard.style.display='none';cms.style.display='block';render();
+}
+function publish(){
+ if(!title.value.trim()||!body.value.trim())return alert('Title and article required');
+ const posts=JSON.parse(localStorage.getItem('cra-blog')||'[]');
+ posts.unshift({title:title.value,body:body.value,image:uploaded||imagePick.value,date:new Date().toLocaleDateString()});
+ localStorage.setItem('cra-blog',JSON.stringify(posts));
+ title.value='';body.value='';uploaded='';upload.value='';
+ render();alert('Published. Refresh index.html blog section.');
+}
+function delPost(i){
+ const p=JSON.parse(localStorage.getItem('cra-blog')||'[]');
+ p.splice(i,1);localStorage.setItem('cra-blog',JSON.stringify(p));render();
+}
+function markPaid(i){
+ const e=JSON.parse(localStorage.getItem('cra-enrolments')||'[]');
+ e[i].status='PAID';localStorage.setItem('cra-enrolments',JSON.stringify(e));render();
+}
+function render(){
+ const posts=JSON.parse(localStorage.getItem('cra-blog')||'[]');
+ const enrol=JSON.parse(localStorage.getItem('cra-enrolments')||'[]');
+ statPosts.textContent=posts.length;
+ statEnrol.textContent=enrol.length;
+ statDue.textContent='$'+enrol.reduce((s,x)=>s+(+x.total||0),0);
+ document.getElementById('posts').innerHTML=posts.map((p,i)=>`
+  <div class="post"><img src="${p.image}"><h4>${p.title}</h4><p>${p.body}</p><small>${p.date||''}</small><br>
+  <button class="danger" onclick="delPost(${i})">Delete Article</button></div>`).join('')||'<p>No CMS articles yet.</p>';
+ enrols.innerHTML=enrol.map((x,i)=>`
+  <div class="post"><b>${x.ref}</b> · ${x.learner} · ${x.level}<br>
+  Parent: ${x.parent} · ${x.phone}<br>
+  Due Now: <b>$${x.total}</b> · Term Fees: $${x.fees}<br>
+  Method: ${x.method} · Status: <b>${x.status}</b><br><small>${x.date}</small><br>
+  <button class="green" onclick="markPaid(${i})">Mark Paid / Receipt</button>
+  <button onclick="window.open('https://wa.me/263${x.phone.replace(/^0/,'').replace(/\D/g,'')}?text='+encodeURIComponent('Hello ${x.parent}, Cresta Reign Academy confirms enrolment ${x.ref} for ${x.learner}. Amount $${x.total}. Status ${x.status}.'))">WhatsApp Parent</button>
+  </div>`).join('')||'<p>No online enrolments yet.</p>';
+}
+</script>
+</body>
+</html>

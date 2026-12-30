@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Portal | Cresta Reign Academy</title>
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#1E053D;--card:rgba(255,255,255,.06);--text:#fff;--muted:#DDD6FE;--border:rgba(255,255,255,.14);--purple:#6B13C3;--gold:#FFD700;--nav:rgba(30,5,61,.92)}
+[data-theme="light"]{--bg:#fff;--card:#fff;--text:#2A0A52;--muted:#6B5A85;--border:#E9DFF7;--nav:rgba(255,255,255,.96)}
+html,body{height:100%}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--muted);font-family:Inter,Arial,sans-serif;line-height:1.6}
+a{text-decoration:none}
+@keyframes borderFlow{from{background-position:0 0}to{background-position:220% 0}}
+@keyframes navDrop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes logoBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes waBounce{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-13px) scale(1.06)}55%{transform:translateY(0) scale(.96)}75%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.navbar-area{position:sticky;top:0;z-index:1000;padding:10px 12px 0}
+.navbar{max-width:1180px;margin:auto;position:relative;display:flex;align-items:center;padding:10px 14px;border-radius:999px;background:var(--nav);backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 14px 38px rgba(42,10,82,.22);animation:navDrop .7s both}
+.navbar::before{content:'';position:absolute;inset:-1px;border-radius:999px;padding:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,215,0,.85),rgba(178,107,255,.85),transparent);background-size:220% 100%;animation:borderFlow 5s linear infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.brand{color:var(--text);font-weight:900;line-height:1.05;display:flex;align-items:center;gap:10px}
+.brand small{display:block;color:#B8860B;font-size:9px;letter-spacing:3px;margin-top:3px}
+[data-theme="dark"] .brand small{color:var(--gold)}
+.logo-img{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--gold);padding:2px;animation:logoBounce 3.6s ease-in-out infinite}
+.nav-links{display:flex;gap:2px;list-style:none;margin:0 auto;padding:0}
+.nav-links a{color:var(--text);font-weight:700;font-size:14.5px;padding:9px 11px;border-radius:999px;white-space:nowrap}
+.nav-links a.active{color:var(--gold)}
+[data-theme="light"] .nav-links a.active{color:var(--purple)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn-portal{background:var(--gold);color:#1E053D;padding:11px 16px;border-radius:999px;font-weight:900;font-size:13px;white-space:nowrap}
+.theme-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:19px;cursor:pointer}
+.portal-head{max-width:1180px;margin:auto;padding:28px 16px 16px;text-align:center}
+.portal-head h1{color:var(--text);font-size:38px;line-height:1.15;margin:10px 0}
+.portal-head h1 span{color:#C99700}
+[data-theme="dark"] .portal-head h1 span{color:var(--gold)}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--border);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;color:var(--text)}
+.badge i{width:8px;height:8px;background:#25D366;border-radius:50%}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{border-radius:999px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;font-size:14px;border:0;cursor:pointer;font-family:Inter}
+.gold-btn{background:var(--gold);color:#1E053D}
+.primary-btn{background:var(--purple);color:#fff}
+.outline-btn{background:transparent;color:var(--text);border:2px solid var(--text)}
+.portal-shell{max-width:1180px;margin:8px auto 28px;padding:0 12px}
+.portal-frame{position:relative;border:2px solid rgba(255,215,0,.55);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(42,10,82,.35);height:calc(100dvh - 250px);min-height:620px}
+.portal-frame iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.loading{position:absolute;inset:0;background:var(--bg);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;z-index:2;transition:opacity .4s}
+.loading.hide{opacity:0;pointer-events:none}
+.spinner{width:54px;height:54px;border-radius:50%;border:5px solid rgba(255,215,0,.25);border-top-color:var(--gold);animation:spin .8s linear infinite}
+.loading img{width:72px;height:72px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--gold)}
+.help{max-width:1180px;margin:auto;padding:0 16px 110px;text-align:center;font-size:14px}
+#chat-btn{position:fixed;bottom:20px;right:20px;z-index:10000;width:68px;height:68px;background:#fff;border:3px solid #25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px rgba(37,211,102,.6);animation:waBounce 1.8s ease-in-out infinite}
+#chat-btn img{width:54px;height:54px;border-radius:50%;object-fit:contain;pointer-events:none}
+#chat-btn::after{content:'1';position:absolute;top:-5px;right:-2px;width:23px;height:23px;background:#ff2d55;color:#fff;border-radius:50%;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+@media(max-width:1100px){
+ .navbar-area{padding:0}
+ .navbar{max-width:100%;flex-wrap:wrap;border-radius:0 0 24px 24px;padding:12px 14px;border-left:0;border-right:0;border-top:0}
+ .navbar::before{border-radius:0 0 24px 24px;inset:0;padding:0 0 2px;background:linear-gradient(90deg,transparent,#FFD700,#B26BFF,transparent);background-size:220% 100%}
+ .brand{font-size:15px}.logo-img{width:44px;height:44px}.brand small{font-size:8px;letter-spacing:2.5px}
+ .nav-actions{position:absolute;top:14px;right:14px}
+ .theme-btn{width:38px;height:38px}.btn-portal{padding:10px 13px;font-size:12px}
+ .nav-links{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+ .nav-links a{display:flex;align-items:center;justify-content:center;height:38px;padding:8px 4px;font-size:12.5px;border:1px solid var(--border);color:var(--text)!important}
+ .nav-links a.active{background:var(--gold)!important;color:#1E053D!important;border-color:var(--gold)!important}
+ [data-theme="light"] .nav-links a.active{background:var(--purple)!important;color:#fff!important}
+ .portal-head h1{font-size:32px}
+ .portal-frame{height:calc(100dvh - 330px);min-height:560px;border-radius:20px}
+}
+@media(max-width:760px){
+ .portal-head{padding:24px 12px 12px}
+ .portal-head h1{font-size:29px}
+ .badge{font-size:10.5px;line-height:1.5;justify-content:center;text-align:center}
+ .actions{display:grid;grid-template-columns:1fr 1fr}
+ .actions .gold-btn{grid-column:1/-1}
+ .btn{width:100%;padding:13px 10px}
+ .portal-shell{padding:0 8px}
+ .portal-frame{height:calc(100dvh - 360px);min-height:540px}
+ #chat-btn{width:60px;height:60px;right:14px;bottom:14px}
+ #chat-btn img{width:47px;height:47px}
+}
+@media(max-width:420px){
+ .brand{font-size:13.5px}.logo-img{width:40px;height:40px}
+ .btn-portal{font-size:11px;padding:9px 11px}.theme-btn{width:36px;height:36px}
+ .nav-links{gap:6px}.nav-links a{font-size:11.5px;height:36px}
+}
+</style>
+</head>
+<body>
+
+<div class="navbar-area"><nav class="navbar">
+ <a class="brand" href="index.html"><img class="logo-img" src="img/logo.png" alt="Logo"><span>CRESTA REIGN<small>ACADEMY · BULAWAYO</small></span></a>
+ <ul class="nav-links">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="index.html#services">Overview</a></li>
+  <li><a href="index.html#pricing">Classes</a></li>
+  <li><a href="index.html#admissions">Admissions</a></li>
+  <li><a href="prospectus.html">Prospectus</a></li>
+  <li><a href="index.html#blog">News</a></li>
+  <li><a class="active" href="portal.html">Portal</a></li>
+ </ul>
+ <div class="nav-actions">
+  <button id="themeBtn" class="theme-btn" type="button">☀️</button>
+  <a class="btn-portal" href="index.html">← Website</a>
+ </div>
+</nav></div>
+
+<header class="portal-head">
+ <span class="badge"><i></i> LIVE LEARNING · POWERED BY EDUSPACE</span>
+ <h1>Student <span>Portal</span></h1>
+ <p>Live classes, Exam Prep Room, past papers, quizzes and progress. Audacity to Achieve.</p>
+ <div class="actions">
+  <a class="btn gold-btn" href="https://learner-portal.app.eduspace.org.zw/" target="_blank" rel="noopener">Open Portal Fullscreen ↗</a>
+  <button class="btn primary-btn" onclick="reloadPortal()">↻ Reload Portal</button>
+  <a class="btn outline-btn" href="index.html">Back to Website</a>
+ </div>
+</header>
+
+<main class="portal-shell">
+ <div class="portal-frame">
+  <div class="loading" id="portalLoading">
+   <img src="img/logo.png" alt="Cresta Reign Academy">
+   <div class="spinner"></div>
+   <strong>Loading Cresta Reign Portal...</strong>
+   <span>If login does not load here, tap Open Portal Fullscreen above.</span>
+  </div>
+  <iframe
+   id="portalFrame"
+   src="https://learner-portal.app.eduspace.org.zw/"
+   title="Cresta Reign Academy Student Portal"
+   allow="camera; microphone; fullscreen; autoplay; clipboard-read; clipboard-write"
+   allowfullscreen
+   referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+ </div>
+</main>
+
+<p class="help">
+ Trouble logging in? Use Open Portal Fullscreen, or WhatsApp admin on 077 973 9148.<br>
+ © 2026 Cresta Reign Academy · Distributed by VirtueCreativeSystems.
+</p>
+
+<div id="chat-btn" onclick="waChat('Hi Cresta Reign Academy, I need help with the student portal')">
+ <img src="img/logo.png" alt="WhatsApp">
+</div>
+
+<script>
+const PORTAL_URL='https://learner-portal.app.eduspace.org.zw/';
+const frame=document.getElementById('portalFrame');
+const loading=document.getElementById('portalLoading');
+let loadTimer;
+
+function showLoading(){
+ loading.classList.remove('hide');
+ clearTimeout(loadTimer);
+ loadTimer=setTimeout(()=>loading.classList.add('hide'),12000);
+}
+frame.addEventListener('load',()=>{
+ setTimeout(()=>loading.classList.add('hide'),600);
+});
+function reloadPortal(){
+ showLoading();
+ frame.src=PORTAL_URL+'?t='+Date.now();
+}
+function waChat(m){
+ window.open('https://wa.me/263779739148?text='+encodeURIComponent(m),'_blank');
+}
+const themeBtn=document.getElementById('themeBtn');
+const saved=localStorage.getItem('cra-theme')||'dark';
+document.documentElement.dataset.theme=saved;
+themeBtn.textContent=saved==='dark'?'☀️':'🌙';
+themeBtn.onclick=()=>{
+ const n=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=n;
+ localStorage.setItem('cra-theme',n);
+ themeBtn.textContent=n==='dark'?'☀️':'🌙';
+};
+showLoading();
+</script>
+</body>
+</html>

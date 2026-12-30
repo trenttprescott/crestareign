@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cresta Reign Academy - Future of Learning | Bulawayo</title>
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#1E053D;--footer:#12042B;--card:rgba(255,255,255,.06);--text:#fff;--muted:#DDD6FE;--soft:#EDE9FE;--border:rgba(255,255,255,.14);--purple:#6B13C3;--cyan:#B26BFF;--gold:#FFD700;--input:rgba(255,255,255,.08);--nav:rgba(30,5,61,.9)}
+[data-theme="light"]{--bg:#fff;--footer:#2A0A52;--card:#fff;--text:#2A0A52;--muted:#6B5A85;--soft:#4A3570;--border:#E9DFF7;--cyan:#6B13C3;--input:#fff;--nav:rgba(255,255,255,.96)}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--muted);font-family:Inter,Arial,sans-serif;line-height:1.6;transition:opacity .35s}
+img,iframe{max-width:100%;display:block}
+section{padding:70px 0;overflow:hidden;background:var(--bg)}
+.container{max-width:1140px;margin:auto;padding:0 16px}
+h1,h2,h3,h4{color:var(--text);line-height:1.25;margin-top:0}
+a{text-decoration:none}
+.row{display:flex;flex-wrap:wrap;margin:0 -12px}.col{padding:0 12px;width:100%}
+@media(min-width:992px){.col-lg-6{width:50%}.col-lg-4{width:33.333%}.col-lg-8{width:66.666%}}
+@media(min-width:768px) and (max-width:991px){.col-md-6{width:50%}}
+.align-items-center{align-items:center}
+@keyframes bounceFloat{0%,100%{transform:translateY(0) rotate(var(--tilt,0deg))}50%{transform:translateY(-12px) rotate(var(--tilt,0deg))}}
+.bounce-img{animation:bounceFloat 4.5s ease-in-out infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes navDrop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes borderFlow{from{background-position:0 0}to{background-position:220% 0}}
+@keyframes logoBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes waBounce{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-13px) scale(1.06)}55%{transform:translateY(0) scale(.96)}75%{transform:translateY(-6px)}}
+@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
+.navbar-area{position:sticky;top:0;z-index:1000;padding:10px 12px 0}
+.navbar{max-width:1180px;margin:auto;position:relative;display:flex;align-items:center;padding:10px 14px;border-radius:999px;background:var(--nav);backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 14px 38px rgba(42,10,82,.22);transition:.35s;animation:navDrop .7s both}
+.navbar::before{content:'';position:absolute;inset:-1px;border-radius:999px;padding:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,215,0,.85),rgba(178,107,255,.85),transparent);background-size:220% 100%;animation:borderFlow 5s linear infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.navbar-area.scrolled .navbar{padding:6px 12px;border-color:rgba(255,215,0,.5)}
+.brand{margin-right:12px;color:var(--text);font-weight:900;line-height:1.05;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand small{display:block;color:#B8860B;font-size:9px;letter-spacing:3px;margin-top:3px}
+[data-theme="dark"] .brand small{color:var(--gold)}
+.logo-img{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--gold);padding:2px;animation:logoBounce 3.6s ease-in-out infinite;cursor:pointer}
+.navbar-area.scrolled .logo-img{width:40px;height:40px}
+.nav-collapse{flex-grow:1;min-width:0}
+.nav-links{display:flex;gap:2px;list-style:none;margin:0;padding:0;align-items:center}
+.nav-links a{color:var(--text);font-weight:700;font-size:14.5px;padding:9px 11px;white-space:nowrap;border-radius:999px}
+.nav-links a.active{color:var(--gold)}
+[data-theme="light"] .nav-links a.active{color:var(--purple)}
+.nav-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-shrink:0}
+.btn-portal{background:var(--gold);color:#1E053D;padding:11px 16px;border-radius:999px;font-weight:900;font-size:13px;white-space:nowrap}
+.theme-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:19px;cursor:pointer}
+.btn{border-radius:999px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;font-size:15px;border:0;cursor:pointer;font-family:Inter}
+.primary-btn{background:var(--purple);color:#fff;box-shadow:0 8px 20px rgba(107,19,195,.4)}
+.gold-btn{background:var(--gold);color:#1E053D}
+.green-btn{background:#25D366;color:#fff}
+.outline-btn{background:transparent;color:var(--text);border:2px solid var(--text)}
+.button{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.video-button{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
+.video-button .icon-btn{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--purple);color:#fff;flex:0 0 48px}
+.header-eight{padding:44px 0 70px}.header-content{max-width:560px}
+.header-content h1{font-size:48px;line-height:1.12;margin-bottom:16px}
+.header-content h1.motto{font-size:21px;color:#C99700}
+[data-theme="dark"] .header-content h1.motto{color:var(--gold)}
+.typewriter-wrap{min-height:2.35em}
+#typeLine1 .gold{color:#C99700}
+[data-theme="dark"] #typeLine1 .gold{color:var(--gold)}
+.type-cursor{color:var(--gold);font-weight:400;margin-left:2px;animation:cursorBlink .75s step-end infinite}
+.header-content p{overflow-wrap:break-word}
+.future-badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--border);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;color:var(--text);margin-bottom:16px;flex-wrap:wrap}
+.future-badge i{width:8px;height:8px;background:#25D366;border-radius:50%;flex-shrink:0}
+.hero-visual{position:relative;max-width:520px;margin:auto}
+.hero-visual::before{content:'';position:absolute;inset:18px -14px -14px 18px;border:2px solid var(--gold);border-radius:999px 999px 28px 28px}
+.hero-visual img.main{position:relative;z-index:1;width:100%;aspect-ratio:3/3.55;object-fit:cover;object-position:top;border-radius:999px 999px 28px 28px;border:6px solid #fff;box-shadow:0 24px 50px rgba(42,10,82,.35)}
+.hero-visual img.small{position:absolute;z-index:2;left:-28px;bottom:54px;width:42%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:5px solid #fff;box-shadow:0 22px 42px rgba(42,10,82,.32)}
+.hero-chip{position:absolute;z-index:3;right:-8px;top:74px;background:#fff;color:#2A0A52;border-radius:16px;padding:13px 16px;box-shadow:0 20px 40px rgba(42,10,82,.28);max-width:225px}
+.hero-chip small{font-size:10px;font-weight:900;letter-spacing:2px;color:#B8860B}.hero-chip strong{display:block}
+.hero-chip2{position:absolute;z-index:3;right:8px;bottom:-18px;background:#2A0A52;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800}
+.hero-chip2 b{color:var(--gold)}
+.section-title{margin-bottom:36px}.section-title .content{max-width:680px;margin:auto;text-align:center;padding-bottom:18px}
+.section-title h6{color:var(--cyan);letter-spacing:3px;font-size:12px;text-transform:uppercase}
+.section-title h2{font-size:32px;padding-bottom:16px;position:relative}
+.section-title h2::after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:70px;height:4px;border-radius:99px;background:var(--gold)}
+.about-content h6{color:var(--cyan);letter-spacing:2px}.about-content h2{font-size:30px}.about-content p{color:var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);padding:8px;border-radius:14px;margin-bottom:18px}
+.tabs button{color:var(--text);border:0;background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;font-family:Inter}
+.tabs button.active{background:var(--gold);color:#1E053D}
+.tab-pane{display:none}.tab-pane.active{display:block;animation:fadeUp .45s both}
+.card{background:var(--card);border:1px solid var(--border);box-shadow:0 8px 24px rgba(42,10,82,.12);border-radius:18px;overflow:hidden;height:100%;display:flex;flex-direction:column;margin-bottom:24px}
+.card p{overflow-wrap:break-word}
+.pricing{padding:26px}
+.service{position:relative;padding:30px 26px 26px;overflow:hidden;background:linear-gradient(180deg,var(--card),transparent);transition:transform .35s,box-shadow .35s,border-color .35s}
+.service::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#6B13C3,#FFD700,#6B13C3);background-size:220% 100%;animation:borderFlow 4s linear infinite}
+.service::after{content:attr(data-num);position:absolute;right:16px;top:8px;font-size:64px;font-weight:900;line-height:1;color:rgba(107,19,195,.08);pointer-events:none}
+[data-theme="dark"] .service::after{color:rgba(255,215,0,.10)}
+.service:hover{transform:translateY(-8px);border-color:rgba(255,215,0,.65);box-shadow:0 24px 44px rgba(42,10,82,.24)}
+.service-icon{width:64px;height:64px;border-radius:18px;font-size:30px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#6B13C3,#2A0A52);border:2px solid #FFD700;box-shadow:0 14px 28px rgba(107,19,195,.35)}
+.service h4{font-size:22px;margin-bottom:10px}
+.service p{font-size:15.5px;line-height:1.65;margin:0}
+.service-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.service-tags span{font-size:11px;font-weight:900;letter-spacing:.4px;padding:6px 10px;border-radius:999px;background:rgba(107,19,195,.10);color:var(--cyan);border:1px solid rgba(107,19,195,.22)}
+[data-theme="dark"] .service-tags span{background:rgba(255,215,0,.10);color:#FFD700;border-color:rgba(255,215,0,.28)}
+.service-link{margin-top:18px;font-weight:900;color:var(--cyan);font-size:14px}
+[data-theme="dark"] .service-link{color:#FFD700}
+.pricing .head{padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.pricing h6{color:var(--text);font-size:20px;margin:0 0 6px}
+.pricing ul{list-style:none;padding:0}.pricing li{display:flex;gap:10px;padding:7px 0}.pricing li::before{content:'✓';color:var(--cyan);font-weight:900}
+.pricing.middle{background:linear-gradient(180deg,var(--purple),#1E053D);border-color:var(--gold)}
+.pricing.middle h6,.pricing.middle p,.pricing.middle li{color:#fff}.pricing.middle li::before{color:var(--gold)}
+.price{font-size:34px;font-weight:900;color:#C99700}.pricing.middle .price{color:var(--gold)}
+.call-action{background:linear-gradient(135deg,#1E053D,var(--purple));border-radius:24px;margin:0 12px;padding:48px 20px;text-align:center;color:#EDE9FE}
+.call-action h1,.call-action h2{color:#fff}.call-action .inner{max-width:700px;margin:auto}
+.news .image{background:#2A0A52}.news .image img{width:100%;height:190px;object-fit:cover}
+.news .meta{display:flex;gap:8px;align-items:center;padding:12px 18px 0;font-size:13px}
+.news .meta img{width:32px;height:32px;border-radius:50%;object-fit:contain;background:#fff}
+.news .body{padding:14px 18px 20px}
+.contact-item{padding:18px;flex-direction:row;gap:14px;height:auto;margin-bottom:14px}
+.contact-icon{width:48px;height:48px;min-width:48px;border-radius:12px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.form-wrapper{padding:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,textarea,select{width:100%;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:13px 14px;margin-bottom:12px;font-size:16px;font-family:Inter}
+select option{color:#1E053D}
+.footer{background:var(--footer);padding:50px 0 110px;color:#EDE9FE}.footer h5{color:#fff}
+.footer p,.footer a,.footer li{color:#EDE9FE;font-size:14px;overflow-wrap:break-word}
+.footer ul{list-style:none;padding:0}.footer li{margin-bottom:10px}
+.footer-logo{display:flex;align-items:center;gap:12px}
+.footer-logo img{width:58px;height:58px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--gold);padding:3px;animation:logoBounce 3.6s infinite;cursor:pointer}
+.newsletter{display:flex;gap:10px}.newsletter input{flex:1;height:50px;min-width:0}
+.newsletter button{width:50px;height:50px;min-width:50px;border:0;border-radius:12px;background:var(--purple);color:#fff;cursor:pointer}
+#chat-btn{position:fixed;bottom:20px;right:20px;z-index:10000;width:68px;height:68px;background:#fff;border:3px solid #25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px rgba(37,211,102,.6);animation:waBounce 1.8s ease-in-out infinite}
+#chat-btn img{width:54px;height:54px;border-radius:50%;object-fit:contain;pointer-events:none}
+#chat-btn::after{content:'1';position:absolute;top:-5px;right:-2px;width:23px;height:23px;background:#ff2d55;color:#fff;border-radius:50%;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#toTop{position:fixed;bottom:104px;right:30px;width:48px;height:48px;border-radius:50%;background:#6B13C3;color:#fff;border:2px solid #FFD700;display:flex;align-items:center;justify-content:center;z-index:10001;cursor:pointer;font-size:20px;font-weight:900;font-family:Inter;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px) scale(.9);transition:opacity .3s,transform .3s,visibility .3s;box-shadow:0 14px 30px rgba(107,19,195,.5)}
+#toTop.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#botBtn{position:fixed;left:20px;bottom:20px;z-index:10000;border:0;border-radius:999px;padding:14px 18px;background:linear-gradient(135deg,#6B13C3,#2A0A52);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 14px 30px rgba(107,19,195,.45);font-family:Inter}
+#botBox{position:fixed;left:20px;bottom:84px;z-index:10000;width:350px;max-width:calc(100vw - 32px);background:#fff;color:#1E053D;border-radius:20px;overflow:hidden;box-shadow:0 25px 55px rgba(0,0,0,.35);display:none}
+#botBox.open{display:block;animation:fadeUp .35s both}
+.bot-head{background:#1E053D;color:#fff;padding:13px;display:flex;gap:10px;align-items:center}
+.bot-head img{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:contain;border:2px solid #FFD700}
+.bot-head small{display:block;color:#25D366}.bot-head span{margin-left:auto;cursor:pointer;font-size:22px}
+#botMsgs{height:260px;overflow:auto;padding:14px;background:#F7F0FF}
+.bot-msg{max-width:88%;padding:11px 13px;border-radius:14px;margin-bottom:10px;font-size:14px;line-height:1.55}
+.bot-msg.bot{background:#fff;border:1px solid #E9DFF7}.bot-msg.me{background:#6B13C3;color:#fff;margin-left:auto}
+.bot-msg button{background:#FFD700;border:0;border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer;margin-top:8px}
+.bot-quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#fff}
+.bot-quick button{border:1.5px solid #FFD700;background:#fff;border-radius:999px;padding:7px 11px;font-weight:700;cursor:pointer}
+#botForm{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #eee}
+#botForm input{flex:1;background:#fff;color:#1E053D;border:1px solid #ddd;border-radius:999px;margin:0;min-width:0}
+#botForm button{width:46px;min-width:46px;border:0;border-radius:50%;background:#6B13C3;color:#fff;cursor:pointer}
+#enrolModal{position:fixed;inset:0;z-index:10002;background:rgba(18,4,43,.8);backdrop-filter:blur(8px);display:none;overflow:auto;padding:18px}
+#enrolModal.open{display:block}
+.enrol-card{max-width:780px;margin:26px auto;background:#fff;color:#2A0A52;border-radius:24px;padding:26px;position:relative;animation:fadeUp .4s both}
+.enrol-logo{width:78px;height:78px;border-radius:50%;object-fit:contain;border:3px solid #FFD700;margin:auto}
+.enrol-card h2,.enrol-card>p{text-align:center;color:#2A0A52}
+.close-x{position:absolute;right:16px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:#F1E9FF;font-size:22px;cursor:pointer}
+.enrol-card input,.enrol-card select{background:#fff;color:#2A0A52;border:1px solid #E9DFF7}
+.pay-row{display:flex;gap:10px;align-items:center;background:#F7F0FF;padding:12px;border-radius:12px;margin-bottom:10px;font-weight:700}
+.pay-row input{width:auto;margin:0}
+#eTotal{background:#1E053D;color:#FFD700;border-radius:14px;padding:15px;font-weight:900;text-align:center;margin:12px 0}
+.invoice{border:2px dashed #6B13C3;border-radius:18px;padding:20px;margin-top:18px;background:#FFFEF7;color:#2A0A52;overflow-x:auto}
+.invoice table{width:100%;min-width:420px;border-collapse:collapse}.invoice td{padding:9px;border-bottom:1px solid #eee}
+@media print{body>*{display:none!important}#enrolModal{display:block!important;position:static;background:#fff;padding:0}.enrol-card{box-shadow:none;margin:0}#enrolForm,.close-x,.no-print{display:none!important}}
+@media(max-width:1100px){
+ section{padding:48px 0}.navbar-area{padding:0}
+ .navbar{max-width:100%;flex-wrap:wrap;border-radius:0 0 24px 24px;padding:12px 14px;border-left:0;border-right:0;border-top:0;box-shadow:0 10px 28px rgba(42,10,82,.18);overflow:visible}
+ .navbar::before{border-radius:0 0 24px 24px;inset:0;padding:0 0 2px;background:linear-gradient(90deg,transparent,#FFD700,#B26BFF,transparent);background-size:220% 100%;animation:borderFlow 4s linear infinite}
+ .navbar-area.scrolled .navbar{padding:10px 14px}
+ .brand{margin-right:8px;font-size:15px}.logo-img,.navbar-area.scrolled .logo-img{width:44px;height:44px}
+ .brand small{font-size:8px;letter-spacing:2.5px}
+ .nav-actions{position:absolute;top:14px;right:14px;gap:7px}
+ .theme-btn{width:38px;height:38px;font-size:17px}.btn-portal{padding:10px 13px;font-size:12px}
+ .nav-collapse{order:3;flex-basis:100%;width:100%;margin-top:14px}
+ .nav-links{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;overflow:visible;padding:0}
+ .nav-links li{min-width:0}
+ .nav-links a{display:flex;align-items:center;justify-content:center;width:100%;height:38px;padding:8px 4px;font-size:12.5px;text-align:center;background:transparent;border:1px solid var(--border);color:var(--text)!important}
+ .nav-links a.active{background:var(--purple)!important;color:#fff!important;border-color:var(--purple)!important}
+ [data-theme="dark"] .nav-links a.active{background:var(--gold)!important;color:#1E053D!important;border-color:var(--gold)!important}
+ .header-eight{text-align:center;padding-top:34px}.header-content{margin:auto}
+ .header-content h1{font-size:36px}.button{justify-content:center}
+ .hero-visual{margin-top:36px}.section-title h2{font-size:27px}
+}
+@media(max-width:760px){
+ .container{padding:0 12px}section{padding:42px 0}.header-eight{padding:34px 0 56px}
+ .future-badge{font-size:10.5px;line-height:1.5;justify-content:center;text-align:center;padding:7px 12px;margin-bottom:18px}
+ .header-content h1{font-size:34px;line-height:1.15;margin-bottom:14px}
+ .typewriter-wrap{min-height:2.35em}
+ .header-content h1.motto{font-size:18px;margin:18px 0 4px}
+ .header-content p{font-size:15.5px;line-height:1.65}
+ .header-content .button{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;width:100%}
+ .header-content .button .btn{width:100%;padding:13px 10px;font-size:14px}
+ .header-content .button .gold-btn{grid-column:1/-1;padding:14px}
+ .video-button{grid-column:1/-1;width:100%;justify-content:center;padding:10px 14px;font-size:14px;background:var(--card);border:1px solid var(--border);border-radius:999px}
+ .video-button .icon-btn{width:38px;height:38px;flex-basis:38px}
+ .hero-visual{max-width:100%;margin-top:34px}.hero-visual::before{inset:12px -4px -8px 12px}
+ .hero-visual img.main{border-width:4px}.hero-visual img.small{left:-4px;bottom:44px;border-width:4px}
+ .hero-chip{right:2px;top:38px;max-width:200px;padding:11px 13px}
+ .hero-chip2{right:6px;bottom:-16px;font-size:12px;max-width:calc(100% - 12px);text-align:center}
+ .section-title h2{font-size:25px}.about-content h2{font-size:25px}
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tabs button{padding:10px 6px;font-size:13px}
+ .service{padding:26px 20px 22px}.service h4{font-size:20px}.service::after{font-size:52px}
+ .pricing{padding:22px 18px}.pricing .btn{width:100%}
+ .call-action{margin:0 4px;padding:36px 16px;border-radius:20px}.call-action .btn{width:100%;margin:5px 0}
+ .news .image img{height:auto;aspect-ratio:16/10}.contact-item{padding:16px}
+ .form-wrapper{padding:20px 16px}.form-grid{grid-template-columns:1fr;gap:0}
+ iframe{height:340px}.footer{text-align:center}.footer-logo{justify-content:center}
+ .newsletter{max-width:420px;margin:auto}
+ #botBtn{left:12px;bottom:14px;padding:12px 14px;font-size:13px;max-width:calc(100vw - 96px)}
+ #botBox{left:12px;bottom:76px;width:calc(100vw - 24px)}
+ #chat-btn{width:60px;height:60px;right:14px;bottom:14px}#chat-btn img{width:47px;height:47px}
+ #toTop{right:20px;bottom:88px;width:44px;height:44px}
+ #enrolModal{padding:10px}.enrol-card{margin:12px auto;padding:22px 16px;border-radius:20px}
+ .enrol-card .form-grid{grid-template-columns:1fr;gap:0}.invoice{padding:16px 12px}.invoice .btn{width:100%}
+}
+@media(max-width:420px){
+ .brand{font-size:13.5px}.logo-img,.navbar-area.scrolled .logo-img{width:40px;height:40px}
+ .btn-portal{font-size:11px;padding:9px 11px}.theme-btn{width:36px;height:36px}
+ .nav-links{gap:6px}.nav-links a{font-size:11.5px;padding:8px 2px;height:36px}
+ .header-content h1{font-size:31px}.hero-chip{max-width:178px;font-size:13px}
+ .tabs{grid-template-columns:1fr}.section-title h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="navbar-area" id="navbarArea"><nav class="navbar">
+ <a class="brand" href="index.html"><img class="logo-img secret-logo" src="img/logo.png" alt="Logo"><span>CRESTA REIGN<small>ACADEMY · BULAWAYO</small></span></a>
+ <div class="nav-collapse"><ul class="nav-links">
+  <li><a class="active" href="#hero-area">Home</a></li><li><a href="#services">Overview</a></li>
+  <li><a href="#pricing">Classes</a></li><li><a href="#admissions">Admissions</a></li>
+  <li><a href="prospectus.html">Prospectus</a></li><li><a href="#blog">News</a></li><li><a href="#contact">Contact</a></li>
+ </ul></div>
+ <div class="nav-actions"><button id="themeBtn" class="theme-btn" type="button">☀️</button><a class="btn-portal" href="portal.html">Student Portal</a></div>
+</nav></div>
+
+<section id="hero-area" class="header-eight"><div class="container"><div class="row align-items-center">
+ <div class="col col-lg-6"><div class="header-content">
+  <span class="future-badge"><i></i> FUTURE OF LEARNING | BULAWAYO | EST. 2025</span>
+  <h1 class="typewriter-wrap" aria-label="Audacity To Achieve. Shape The Future."><span id="typeLine1"></span><br><span id="typeLine2"></span><span class="type-cursor">|</span></h1>
+  <p>To nurture disciplined, confident, Christ-centered learners from ECD to Form 6, through ZIMSEC and Cambridge, and prepare them for the digital world.</p>
+  <p>“I can do all things through Christ who strengthens me.” — Philippians 4:13</p>
+  <h1 class="motto">Our motto: Audacity to Achieve.</h1>
+  <p><strong>2 Curricula · SLP Skills Programmes · 1:1 Crash Coaching</strong></p>
+  <p></p>
+  <div class="button">
+   <button class="btn gold-btn" onclick="openEnrol()">Enrol Online</button>
+   
+   <a href="portal.html" class="btn primary-btn">Student Portal</a>
+   <a href="#services" class="video-button"><span class="icon-btn">▶</span><span>Smarter learning, centralized.</span></a>
+  </div>
+ </div></div>
+ <div class="col col-lg-6"><div class="hero-visual">
+  <img class="main bounce-img" src="img/campus-01.jpg" onerror="imgFallback(this)" alt="Students in uniform">
+  <img class="small bounce-img" style="--tilt:-3deg;animation-delay:.7s" src="img/campus-02.jpg" onerror="imgFallback(this)" alt="Students in uniform">
+  <div class="hero-chip"><small>● LIVE CLASS NOW</small><strong>Form 4 Mathematics</strong><span>Teacher online · Join in portal</span></div>
+  <div class="hero-chip2">♛ <b>ECD – FORM 6</b> · Bulawayo</div>
+ </div></div>
+</div></div></section>
+
+<section><div class="container"><div class="row align-items-center">
+ <div class="col col-lg-6"><img class="bounce-img" style="--tilt:-1.5deg;border-radius:20px;width:100%;aspect-ratio:4/3.4;object-fit:cover" src="img/campus-06.jpg" onerror="imgFallback(this)" alt="About"></div>
+ <div class="col col-lg-6"><div class="about-content">
+  <h6>OUR STORY</h6><h2>Our team comes with the experience and knowledge</h2>
+  <div class="tabs"><button class="active" data-tab="who">Who We Are</button><button data-tab="vision">Our Vision</button><button data-tab="history">Our History</button></div>
+  <div class="tab-pane active" id="tab-who">
+   <p>Established in 2025 in Bulawayo, a Christ-centered, inclusive private school offering ECD, Primary and Forms 1 to 6 through ZIMSEC and Cambridge.</p>
+   <p>We cultivate well-rounded students in a secure, nurturing and professional environment, with utmost care and supervision for every student.</p>
+   <p>Young minds thrive, explore their potential, and transition into responsible, global leaders. Secure. Nurturing. Professional. Every learner known and encouraged.</p>
+  </div>
+  <div class="tab-pane" id="tab-vision"><p>Learners who excel academically and embody values for society, prepared for a rapidly evolving digital world.</p><p>Live classes and Exam Prep Room inside our student portal.</p></div>
+  <div class="tab-pane" id="tab-history"><p>Founded by Ms B. Dube. Classroom excellence, sport, chess, robotics, culture and community engagement in Bulawayo.</p><p>Supervised study and close parent partnership.</p></div>
+  <a href="prospectus.html" class="btn gold-btn" style="margin-top:14px">Read Full Prospectus</a>
+ </div></div>
+</div></div></section>
+
+<section id="services">
+ <div class="section-title"><div class="container"><div class="content"><h6>Brief Overview</h6><h2>Why Parents Choose Cresta Reign</h2><p>Innovative learning and dedication to student success in Bulawayo.</p></div></div></div>
+ <div class="container"><div class="row" id="overviewCards"></div></div>
+</section>
+
+<section>
+ <div class="section-title"><div class="container"><div class="content">
+  <h6>Our Values</h6><h2>The Character Behind The Achievement</h2>
+  <p>Five shared standards shape how our students learn, lead and serve, in the classroom and beyond it.</p>
+ </div></div></div>
+ <div class="container"><div class="row">
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="01"><div class="service-icon">01</div><h4>Integrity</h4><p>Choosing what is right, taking responsibility and acting with honesty.</p></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="02"><div class="service-icon">02</div><h4>Professionalism</h4><p>Upholding high standards in learning, conduct, presentation and service.</p></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="03"><div class="service-icon">03</div><h4>Respect</h4><p>Valuing every person, listening well and honouring our shared community.</p></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="04"><div class="service-icon">04</div><h4>Empathy</h4><p>Understanding others and responding with patience, kindness and care.</p></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="05"><div class="service-icon">05</div><h4>Humanity</h4><p>Using knowledge and leadership to serve people and strengthen society.</p></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="♛"><div class="service-icon">♛</div><h4>Why Cresta Reign</h4><p>Intellectual rigor and physical excellence. Think strategically, compete confidently, carry cultural pride.</p></div></div>
+ </div></div>
+</section>
+
+<section style="padding-top:0">
+ <div class="section-title"><div class="container"><div class="content">
+  <h6>Programmes</h6><h2>One School. Many Paths To Excellence.</h2>
+  <p>Academic, vocational and skills-based programmes, designed to be taken on their own or combined.</p>
+ </div></div></div>
+ <div class="container"><div class="row">
+  <div class="col col-lg-4 col-md-6"><div class="card pricing"><div class="head"><h6>Academic</h6><p>ZIMSEC + Cambridge</p></div><ul><li>Form 1-6</li><li>Arts · Sciences · Commercials</li><li>Dual-curriculum pathway</li><li>Small classes, known learners</li></ul></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card pricing middle"><div class="head"><h6>Real-World Exposure</h6><p>Meet the world, do not just hear about it</p></div><ul><li>British Embassy Open House, National Gallery Bulawayo</li><li>Hosted by Ambassador Pete Vowles</li><li>Scholarship + international pathway guidance</li><li>England Football kit donation</li><li>Zimbabwe International Trade Fair, ZITF</li><li>Academic + career exposure</li></ul></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card pricing"><div class="head"><h6>Skills + Crash</h6><p>SLP + 1:1 coaching</p></div><ul><li>SLP skills programmes</li><li>Holiday Crash Programme</li><li>1:1 crash coaching</li><li>Chess + serious sport</li></ul></div></div>
+ </div></div>
+</section>
+
+<section id="pricing">
+ <div class="section-title"><div class="container"><div class="content"><h6>Curriculum Overview</h6><h2>Classes</h2><p>Arts, Sciences and Commercials, ZIMSEC and Cambridge, Forms 1-6.</p></div></div></div>
+ <div class="container"><div class="row">
+  <div class="col col-lg-4 col-md-6"><div class="card pricing"><div class="head"><h6>Arts</h6><p>Anchors in pure arts.</p></div><ul><li>English</li><li>History</li><li>Heritage Studies</li><li>Family & Religious Studies</li><li>Shona · Ndebele</li><li>German · French · Mandarin</li></ul></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card pricing middle"><div class="head"><h6>Sciences</h6><p>Savants in science and technology.</p></div><ul><li>Mathematics · Statistics</li><li>Chemistry · Physics · Biology</li><li>Geography</li><li>Combined Science</li><li>Agriculture · Robotics</li></ul></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card pricing"><div class="head"><h6>Commercials</h6><p>Sages in pure commercials.</p></div><ul><li>Accounts</li><li>Business Studies</li><li>Economics</li><li>Commerce</li><li>IGCSE / AS / A Level</li><li>ZIMSEC O & A Level</li></ul></div></div>
+ </div></div>
+</section>
+
+<section id="admissions">
+ <div class="section-title"><div class="container"><div class="content"><h6>Admissions 2027</h6><h2>Fees & Enrolment</h2><p>Registration $15. Online payment optional. Invoice and receipt generated instantly.</p></div></div></div>
+ <div class="container"><div class="row">
+  <div class="col col-lg-4 col-md-6"><div class="card pricing"><div class="head"><h6>ECD & Primary</h6><p class="price">$275-$305</p><p>Per term</p></div><ul><li>ECD — $275</li><li>Grade 1-7 — $305</li><li>Starts 7:30am</li></ul><button class="btn primary-btn" onclick="openEnrol()">Enrol Online</button></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card pricing middle"><div class="head"><h6>Forms 1-6 · ZIMSEC</h6><p class="price">$255-$305</p><p>Per term</p></div><ul><li>O & A Level</li><li>Study to 3:00/3:30pm</li><li>Live + Exam Prep</li></ul><button class="btn gold-btn" onclick="openEnrol()">Secure Admission</button></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card pricing"><div class="head"><h6>Forms 1-6 · Cambridge</h6><p class="price">$600</p><p>Per term</p></div><ul><li>IGCSE / AS / A Level</li><li>International pathway</li><li>Live + Exam Prep</li></ul><button class="btn primary-btn" onclick="openEnrol()">Enrol Online</button></div></div>
+ </div>
+ <div style="text-align:center;margin-top:8px">
+  <a href="prospectus.html" class="btn gold-btn">📄 View Prospectus</a>
+  <a href="prospectus.pdf" download class="btn outline-btn">⬇ Download Prospectus PDF</a>
+ </div></div>
+</section>
+
+<section style="padding-top:0"><div class="call-action"><div class="inner">
+ <h2>CORE VALUES<br><br>Integrity | Professionalism | Respect | Empathy | Humanity</h2>
+ <h1>Vision</h1><p>A premier Christ-centered institution equipping learners to realise their full potential.</p>
+ <h1>Mission</h1><p>An inclusive, innovative environment nurturing academic excellence and personal growth.</p>
+ <button class="btn gold-btn" onclick="openEnrol()">Enquire Within</button>
+ <a href="prospectus.html" class="btn outline-btn" style="border-color:#fff;color:#fff">Prospectus</a>
+</div></div></section>
+
+<section>
+ <div class="section-title"><div class="container"><div class="content">
+  <h6>Inside Cresta Reign</h6><h2>Real Classrooms. Real Learners. Real Work.</h2>
+  <p>No stock photography. Every face is a Cresta Reign student, in the lab, at the desk, in uniform.</p>
+ </div></div></div>
+ <div class="container"><div class="row">
+  <div class="col col-lg-4 col-md-6"><div class="card news"><div class="image"><img class="bounce-img" src="img/campus-01.jpg" onerror="imgFallback(this)"></div><div class="body"><h4>Formal Uniform</h4><p>Our students in formal uniform, pride you can see. Uniform, ID card, standards, worn with pride.</p></div></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card news"><div class="image"><img class="bounce-img" src="img/campus-03.jpg" onerror="imgFallback(this)"></div><div class="body"><h4>Learning Together</h4><p>Learning together, on and off screen, in the lab and at the desk.</p></div></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card news"><div class="image"><img class="bounce-img" src="img/sports-day.jpeg" onerror="imgFallback(this)"></div><div class="body"><h4>Fitness + Teamwork</h4><p>Fitness and teamwork by the pool, serious sport, cultural pride.</p></div></div></div>
+ </div></div>
+</section>
+
+<section style="padding-top:0">
+ <div class="section-title"><div class="container"><div class="content">
+  <h6>Parent Voices</h6><h2>What Parents Say About Cresta Reign</h2>
+  <p>Hear from families who have experienced the CRA difference firsthand.</p>
+ </div></div></div>
+ <div class="container"><div class="row">
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="”"><div class="service-icon">★</div><h4>Mrs. T. Dube</h4><p>“CRA gave my daughter confidence to sit Cambridge A-Levels while staying rooted in who she is. Dual-curriculum was exactly what she needed.”</p><div class="service-tags"><span>FORM 6 PARENT</span></div></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="”"><div class="service-icon">♟️</div><h4>Mr. S. Ndlovu</h4><p>“Chess transformed how my son approaches problem-solving. Grades improved across the board, more focused than ever.”</p><div class="service-tags"><span>FORM 4 PARENT</span></div></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="”"><div class="service-icon">♥</div><h4>Mrs. P. Sibanda</h4><p>“Small classes mean teachers actually know my child's strengths and weaknesses. Difference between attending school and truly learning.”</p><div class="service-tags"><span>FORM 2 PARENT</span></div></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="”"><div class="service-icon">🌍</div><h4>Mr. T. Moyo</h4><p>“We chose CRA for Cambridge. My son can also do ZIMSEC alongside, best of both educational worlds.”</p><div class="service-tags"><span>FORM 5 PARENT</span></div></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="”"><div class="service-icon">⚡</div><h4>Holiday Crash Parent</h4><p>“The Holiday Crash Programme was a game-changer after just one term of 1-on-1 coaching.”</p><div class="service-tags"><span>1:1 COACHING</span></div></div></div>
+  <div class="col col-lg-4 col-md-6"><div class="card service" data-num="♛"><div class="service-icon">♛</div><h4>Rehearsals For The Future</h4><p>ZITF and British Embassy exposure are not field trips. They are rehearsals for futures our students will walk into.</p><div class="service-tags"><span>ZITF</span><span>BRITISH EMBASSY</span></div></div></div>
+ </div></div>
+</section>
+
+<section id="blog">
+ <div class="section-title"><div class="container"><div class="content"><h6>Latest News</h6><h2>Catch Up With What's Happening</h2><p>Articles pushed by admin from the CMS.</p></div></div></div>
+ <div class="container"><div class="row" id="newsCards"></div></div>
+</section>
+
+<section id="contact"><div class="container"><div class="row">
+ <div class="col col-lg-4">
+  <div class="card contact-item"><div class="contact-icon">📞</div><div><h4>Contact</h4><p>077 973 9148<br>crestareignacademy@gmail.com</p></div></div>
+  <div class="card contact-item"><div class="contact-icon">📍</div><div><h4>Address</h4><p>Corner Jason Moyo & 11th Avenue, 2nd Floor, Opposite Dulys Basement, Bulawayo</p></div></div>
+  <div class="card contact-item"><div class="contact-icon">⏰</div><div><h4>Schedule</h4><p>Mon-Fri 7:30am-3:30pm<br>Friday 1:00pm · Phones surrendered</p></div></div>
+ </div>
+ <div class="col col-lg-8"><div class="card form-wrapper">
+  <div class="section-title" style="margin-bottom:18px"><div class="content"><h6>Get in Touch</h6><h2>Ready to Get Started</h2><p>Admissions and enquiries.</p></div></div>
+  <form id="contactForm"><div class="form-grid">
+   <input required id="cName" placeholder="Parent / Guardian Name"><input required id="cLearner" placeholder="Learner Name">
+   <input required id="cPhone" placeholder="WhatsApp Phone">
+   <select required id="cLevel"><option value="">Level Applying For</option><option>ECD</option><option>Grade 1-7</option><option>Form 1-4 ZIMSEC</option><option>Form 5-6 ZIMSEC</option><option>Cambridge</option></select>
+  </div><textarea id="cMsg" rows="5" placeholder="Type Message"></textarea>
+  <div style="text-align:center"><button class="btn primary-btn">Send Message</button></div></form>
+ </div></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="container">
+ <iframe title="Map" src="https://www.google.com/maps?q=Jason+Moyo+and+11th+Avenue+Bulawayo&output=embed" width="100%" height="460" style="border:0;border-radius:20px" loading="lazy"></iframe>
+</div></section>
+
+<footer class="footer"><div class="container"><div class="row">
+ <div class="col col-lg-4 col-md-6">
+  <div class="footer-logo"><img class="secret-logo" src="img/logo.png" alt="Logo"><p style="font-weight:900;color:#fff;font-size:20px;margin:0">CRESTA REIGN<br>ACADEMY</p></div>
+  <p>Christ-centered education in Bulawayo. Audacity to Achieve.</p>
+  <p><strong style="color:#fff">© 2026 Cresta Reign Academy.</strong><br>Distributed by <a href="https://vcs.labz.eduspace.org.zw/" target="_blank" style="color:#FFD700;font-weight:700">VirtueCreativeSystems.</a></p>
+ </div>
+ <div class="col col-lg-4 col-md-6"><h5>Quick Links</h5><ul>
+  <li><a href="#hero-area">Home</a></li><li><a href="#services">Overview</a></li><li><a href="#pricing">Classes</a></li>
+  <li><a href="#" onclick="openEnrol();return false">Online Enrolment</a></li>
+  <li><a href="prospectus.html">Prospectus</a></li>
+  <li><a href="prospectus.pdf" download>Download Prospectus PDF</a></li>
+  <li><a href="#blog">News</a></li><li><a href="portal.html">Portal</a></li></ul></div>
+ <div class="col col-lg-4 col-md-6"><h5>Subscribe</h5><p>Latest updates from Cresta Reign.</p>
+  <form id="newsForm" class="newsletter"><input required type="email" placeholder="Email address"><button>✉</button></form>
+  <p id="newsMsg" style="color:#FFD700"></p></div>
+</div></div></footer>
+
+<div id="enrolModal"><div class="enrol-card">
+ <button class="close-x" onclick="enrolModal.classList.remove('open')">×</button>
+ <img src="img/logo.png" class="enrol-logo" alt="Logo">
+ <h2>Online Enrolment 2027</h2><p>Secure admission. Online payment is optional.</p>
+ <form id="enrolForm"><div class="form-grid">
+  <input required id="eParent" placeholder="Parent / Guardian Full Name">
+  <input required id="ePhone" placeholder="WhatsApp Number">
+  <input required id="eLearner" placeholder="Learner Full Name">
+  <input required id="eDob" type="date">
+  <select required id="eLevel"><option value="">Select Level</option>
+   <option data-fee="275">ECD</option><option data-fee="305">Grade 1-7</option>
+   <option data-fee="305">Form 1-4 ZIMSEC</option><option data-fee="255">Form 5-6 ZIMSEC</option>
+   <option data-fee="600">Form 1-6 Cambridge</option></select>
+  <select id="ePayMethod"><option>Pay at School</option><option>Pay Online - EcoCash / Card</option><option>Pay Online - InnBucks</option><option>Bank Transfer</option></select>
+ </div>
+ <label class="pay-row"><input type="checkbox" id="ePayReg" checked> Pay $15 registration now to secure place</label>
+ <label class="pay-row"><input type="checkbox" id="ePayFees"> Also pay term fees now</label>
+ <div id="eTotal"></div>
+ <button class="btn primary-btn" style="width:100%">Submit Enrolment & Generate Invoice</button>
+ </form>
+ <div id="invoiceBox"></div>
+</div></div>
+
+<button id="botBtn" type="button">🤖 Ask Reign Assistant</button>
+<div id="botBox">
+ <div class="bot-head"><img src="img/logo.png" alt="Logo"><div><b>Reign Assistant</b><small>● Admissions & Admin Help</small></div><span onclick="botBox.classList.remove('open')">×</span></div>
+ <div id="botMsgs"></div>
+ <div class="bot-quick">
+  <button onclick="botAsk('enrol')">Enrol</button><button onclick="botAsk('fees')">Fees</button>
+  <button onclick="botAsk('prospectus')">Prospectus</button><button onclick="botAsk('pay')">Pay fees</button>
+  <button onclick="botAsk('subjects')">Subjects</button><button onclick="botAsk('portal')">Portal</button>
+  <button onclick="botAsk('visit')">Visit</button>
+ </div>
+ <form id="botForm"><input id="botInput" placeholder="Ask about admissions, fees..."><button>➤</button></form>
+</div>
+
+<button type="button" id="toTop" aria-label="Back to top">↑</button>
+<div id="chat-btn" onclick="waChat('Hi Cresta Reign Academy, I need help')"><img src="img/logo.png" alt="WhatsApp"></div>
+
+<script>
+function imgFallback(img){
+ if(img.dataset.tried)return;img.dataset.tried='1';
+ if(img.src.includes('.jpeg'))img.src=img.src.replace('.jpeg','.jpg');
+ else if(img.src.includes('.jpg'))img.src=img.src.replace('.jpg','.jpeg');
+}
+function waChat(m){window.open('https://wa.me/263779739148?text='+encodeURIComponent(m),'_blank')}
+
+(function(){
+ const line1El=document.getElementById('typeLine1'),line2El=document.getElementById('typeLine2');
+ if(!line1El||!line2El)return;
+ const line1Parts=[{text:'Audacity ',gold:false},{text:'To Achieve.',gold:true}];
+ const line2Text='Shape The Future.';
+ const typeSpeed=65,deleteSpeed=32,pauseFull=2200,pauseEmpty=450;
+ function renderLine1(count){
+  let remaining=count,html='';
+  for(const part of line1Parts){
+   const take=Math.max(0,Math.min(part.text.length,remaining));
+   const chunk=part.text.slice(0,take);
+   html+=part.gold?`<span class="gold">${chunk}</span>`:chunk;
+   remaining-=take;
+  }
+  line1El.innerHTML=html;
+ }
+ const line1Length=line1Parts.reduce((s,p)=>s+p.text.length,0);
+ let phase='typing1',i=0,j=0;
+ function tick(){
+  if(phase==='typing1'){i++;renderLine1(i);if(i>=line1Length){phase='typing2';return setTimeout(tick,260)}return setTimeout(tick,typeSpeed)}
+  if(phase==='typing2'){j++;line2El.textContent=line2Text.slice(0,j);if(j>=line2Text.length){phase='pause';return setTimeout(tick,pauseFull)}return setTimeout(tick,typeSpeed)}
+  if(phase==='pause'){phase='deleting2';return setTimeout(tick,deleteSpeed)}
+  if(phase==='deleting2'){j--;line2El.textContent=line2Text.slice(0,j);if(j<=0){phase='deleting1';return setTimeout(tick,120)}return setTimeout(tick,deleteSpeed)}
+  if(phase==='deleting1'){i--;renderLine1(i);if(i<=0){phase='typing1';return setTimeout(tick,pauseEmpty)}return setTimeout(tick,deleteSpeed)}
+ }
+ tick();
+})();
+
+const themeBtnEl=document.getElementById('themeBtn');
+const savedTheme=localStorage.getItem('cra-theme')||'dark';
+document.documentElement.dataset.theme=savedTheme;
+themeBtnEl.textContent=savedTheme==='dark'?'☀️':'🌙';
+themeBtnEl.onclick=()=>{
+ const n=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=n;
+ localStorage.setItem('cra-theme',n);
+ themeBtnEl.textContent=n==='dark'?'☀️':'🌙';
+};
+
+const navbarAreaEl=document.getElementById('navbarArea'),toTopBtn=document.getElementById('toTop');
+function onScroll(){
+ const y=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+ navbarAreaEl.classList.toggle('scrolled',y>40);
+ toTopBtn.classList.toggle('show',y>400);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+document.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+toTopBtn.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ window.scrollTo({top:0,left:0,behavior:'smooth'});
+ document.documentElement.scrollTo({top:0,left:0,behavior:'smooth'});
+ document.body.scrollTo({top:0,left:0,behavior:'smooth'});
+});
+
+const navLinks=document.querySelectorAll('.nav-links a');
+navLinks.forEach(a=>a.addEventListener('click',()=>{navLinks.forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.tab-pane').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('active');
+});
+
+let logoTaps=0,logoTimer;
+document.querySelectorAll('.secret-logo').forEach(logo=>{
+ logo.addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();logoTaps++;
+  logo.style.transform=`scale(${1+logoTaps*.07}) rotate(${logoTaps*5}deg)`;
+  if(navigator.vibrate)navigator.vibrate(30);
+  clearTimeout(logoTimer);
+  logoTimer=setTimeout(()=>{logoTaps=0;logo.style.transform=''},1800);
+  if(logoTaps>=5){logoTaps=0;document.body.style.opacity='0';setTimeout(()=>location.href='admin.html',350)}
+ });
+});
+
+const overview=[
+["🎓","Form 1 to Form 6","One school. One journey. No starting over. ECD and Primary foundations, then Form 1-6 with teachers who know their name, strength and dream.",["FORM 1-6","ZIMSEC","CAMBRIDGE"]],
+["✝️","Christ-Centered","We do not just chase grades. Christian values, discipline, character and faith that carries learners long after exams are done.",["FAITH","DISCIPLINE","CHARACTER"]],
+["♛","Dual-Curriculum Pathway","Choose your route: ZIMSEC for the Zimbabwean trajectory, Cambridge for the international one, or combine both. Never switch schools to switch ambitions.",["2 CURRICULA","COMBINE BOTH","GLOBAL"]],
+["♟️","Think Like Grandmasters","Chess is core to problem-solving. Pair that with serious sport, and learners weigh consequences three moves ahead, in exams and beyond.",["CHESS","SPORT","STRATEGY"]],
+["🤖","SLP Skills Programmes","Academic, vocational and skills-based programmes, taken alone or combined. Robotics, languages, Nurse Aide, Beauty, public speaking.",["SLP","VOCATIONAL","UPSKILL"]],
+["⚡","1:1 Crash Coaching","Holiday Crash Programme, live classes, past papers, quizzes and mocks. Learning does not stop at the gate.",["1:1 COACHING","LIVE CLASSES","MOCKS"]]
+];
+document.getElementById('overviewCards').innerHTML=overview.map((o,i)=>`
+<div class="col col-lg-4 col-md-6">
+ <div class="card service" data-num="0${i+1}">
+  <div class="service-icon">${o[0]}</div><h4>${o[1]}</h4><p>${o[2]}</p>
+  <div class="service-tags">${o[3].map(t=>`<span>${t}</span>`).join('')}</div>
+  <div class="service-link">Audacity to Achieve →</div>
+ </div>
+</div>`).join('');
+
+const defaultNews=[
+ {image:'img/campus-01.jpg',title:'Pride In Purple & Gold Uniform',body:'Learners represent Cresta Reign with confidence in Bulawayo.'},
+ {image:'img/campus-03.jpg',title:'Technology In The Classroom',body:'Learners collaborate with tablets and laptops.'},
+ {image:'img/sports-day.jpeg',title:'Sports Day Energy',body:'Strong minds, strong bodies, teamwork and joy.'},
+ {image:'img/campus-06.jpg',title:'Joy Of Learning',body:'Hands up, minds active, lessons alive.'},
+ {image:'img/laptop-students.jpeg',title:'Focus On Excellence',body:'Forms 1-6 preparing for ZIMSEC and Cambridge.'},
+ {image:'img/group-activity.jpeg',title:'Skills Programmes',body:'Nurse Aide, Beauty and upskill courses.'}
+];
+const cmsPosts=JSON.parse(localStorage.getItem('cra-blog')||'[]');
+document.getElementById('newsCards').innerHTML=[...cmsPosts,...defaultNews].map((n,i)=>`
+ <div class="col col-lg-4 col-md-6"><div class="card news">
+  <div class="image"><img class="bounce-img" style="animation-delay:${i*.3}s" src="${n.image}" onerror="imgFallback(this)" alt="${n.title}"></div>
+  <div class="meta"><img src="img/logo.png" alt="Admin"><span>Article by Admin ${n.date?'· '+n.date:''}</span></div>
+  <div class="body"><h4>${n.title}</h4><p>${n.body}</p></div>
+ </div></div>`).join('');
+
+const enrolModalEl=document.getElementById('enrolModal'),eLevelEl=document.getElementById('eLevel'),ePayRegEl=document.getElementById('ePayReg'),ePayFeesEl=document.getElementById('ePayFees');
+function openEnrol(){enrolModalEl.classList.add('open');calcTotal()}
+function feeNow(){return +eLevelEl.selectedOptions[0]?.dataset.fee||0}
+function calcTotal(){
+ const t=(ePayRegEl.checked?15:0)+(ePayFeesEl.checked?feeNow():0);
+ document.getElementById('eTotal').textContent=`Amount Due Now: $${t} · Term Fees: $${feeNow()||'-'}`;
+ return t;
+}
+[eLevelEl,ePayRegEl,ePayFeesEl].forEach(el=>el.onchange=calcTotal);
+
+document.getElementById('enrolForm').onsubmit=e=>{
+ e.preventDefault();
+ const total=calcTotal(),ref='CRA-'+Date.now().toString().slice(-8);
+ const data={ref,parent:document.getElementById('eParent').value,phone:document.getElementById('ePhone').value,learner:document.getElementById('eLearner').value,dob:document.getElementById('eDob').value,level:eLevelEl.value,method:document.getElementById('ePayMethod').value,total,fees:feeNow(),date:new Date().toLocaleString(),status:document.getElementById('ePayMethod').value.includes('Online')?'Awaiting Online Payment':'Pay at School'};
+ const all=JSON.parse(localStorage.getItem('cra-enrolments')||'[]');
+ all.push(data);localStorage.setItem('cra-enrolments',JSON.stringify(all));
+ document.getElementById('invoiceBox').innerHTML=`<div class="invoice">
+  <img src="img/logo.png" style="width:64px;height:64px;border-radius:50%;object-fit:contain;margin:auto">
+  <h3 style="text-align:center;color:#2A0A52">CRESTA REIGN ACADEMY</h3>
+  <p style="text-align:center">Invoice / Receipt<br><b>${ref}</b> · ${data.date}</p>
+  <table>
+   <tr><td>Parent</td><td><b>${data.parent}</b></td></tr>
+   <tr><td>Learner</td><td><b>${data.learner}</b></td></tr>
+   <tr><td>Level</td><td>${data.level}</td></tr>
+   <tr><td>Registration</td><td>$${ePayRegEl.checked?15:0}</td></tr>
+   <tr><td>Term Fees Paid Now</td><td>$${ePayFeesEl.checked?data.fees:0}</td></tr>
+   <tr><td><b>Total Due Now</b></td><td><b>$${total}</b></td></tr>
+   <tr><td>Payment Method</td><td>${data.method}</td></tr>
+   <tr><td>Status</td><td><b>${data.status}</b></td></tr>
+  </table>
+  <p style="text-align:center">Audacity To Achieve · Bulawayo · 077 973 9148</p>
+  <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+   <button class="btn primary-btn" onclick="window.print()">Print / Save PDF</button>
+   <button class="btn green-btn" onclick="waChat('Hello Cresta Reign, I enrolled online. Ref ${ref}, Learner ${data.learner}, Level ${data.level}, Amount $${total}, Method ${data.method}')">Send to WhatsApp</button>
+   ${data.method.includes('Online')?`<button class="btn gold-btn" onclick="payOnline('${ref}',${total})">Pay $${total} Online</button>`:''}
+  </div></div>`;
+ document.getElementById('invoiceBox').scrollIntoView({behavior:'smooth'});
+};
+function payOnline(ref,amount){alert(`Online payment ready to connect.\nReference: ${ref}\nAmount: $${amount}\n\nActivate with school Paynow Integration ID + Key for live EcoCash/Card.`)}
+
+const botBoxEl=document.getElementById('botBox'),botMsgsEl=document.getElementById('botMsgs');
+document.getElementById('botBtn').onclick=()=>{
+ botBoxEl.classList.toggle('open');
+ if(!botMsgsEl.innerHTML)botReply(`Welcome to <b>Cresta Reign Academy</b> 👋<br>I help with enrolment, fees, prospectus, payment, subjects, portal and visits.<br><button onclick="openEnrol()">Start Enrolment</button> <button onclick="location.href='prospectus.html'">Prospectus</button>`);
+};
+function botReply(h){botMsgsEl.innerHTML+=`<div class="bot-msg bot">${h}</div>`;botMsgsEl.scrollTop=99999}
+function botAsk(q){
+ botMsgsEl.innerHTML+=`<div class="bot-msg me">${q}</div>`;
+ const a={
+  enrol:`Admissions open ECD to Form 6, ZIMSEC & Cambridge. Registration $15.<br><button onclick="openEnrol()">Enrol Online Now</button>`,
+  fees:`ECD $275 · Grade 1-7 $305 · ZIMSEC $255-$305 · Cambridge $600 per term. Registration $15.<br><button onclick="openEnrol()">Secure Admission</button>`,
+  prospectus:`Full prospectus with subjects, fees, sport, skills and admissions.<br><button onclick="location.href='prospectus.html'">Open Prospectus</button>`,
+  pay:`Pay online optional, or pay at school. Enrol first, invoice + receipt generate instantly.<br><button onclick="openEnrol()">Generate Invoice</button>`,
+  subjects:`Arts, Sciences, Commercials. Robotics, chess, languages, Nurse Aide, Beauty, Crash Programme.`,
+  portal:`Live classes, Exam Prep Room, past papers and quizzes.<br><button onclick="location.href='portal.html'">Open Portal</button>`,
+  visit:`Corner Jason Moyo & 11th Avenue, 2nd Floor, Opposite Dulys Basement, Bulawayo. Mon-Fri 7:30am-3:30pm.`
+ };
+ botReply(a[q]||'Ask me about enrolment, fees, prospectus, payment, subjects, portal or visits.');
+}
+document.getElementById('botForm').onsubmit=e=>{
+ e.preventDefault();
+ const input=document.getElementById('botInput'),q=input.value.trim(),low=q.toLowerCase();
+ input.value='';if(!q)return;
+ if(low.includes('prospectus'))return botAsk('prospectus');
+ if(low.includes('fee')||low.includes('cost'))return botAsk('fees');
+ if(low.includes('enrol')||low.includes('admission')||low.includes('apply'))return botAsk('enrol');
+ if(low.includes('pay')||low.includes('ecocash')||low.includes('invoice'))return botAsk('pay');
+ if(low.includes('subject')||low.includes('class'))return botAsk('subjects');
+ if(low.includes('portal')||low.includes('login'))return botAsk('portal');
+ if(low.includes('where')||low.includes('visit')||low.includes('address'))return botAsk('visit');
+ botMsgsEl.innerHTML+=`<div class="bot-msg me">${q}</div>`;
+ botReply(`Admin can help with that directly.<br><button onclick="waChat('Hi Cresta Reign, ${q.replace(/'/g,'')}')">Continue on WhatsApp</button>`);
+};
+
+document.getElementById('contactForm').onsubmit=e=>{
+ e.preventDefault();
+ waChat(`Hello Cresta Reign, I would like to apply.\nParent: ${document.getElementById('cName').value}\nLearner: ${document.getElementById('cLearner').value}\nLevel: ${document.getElementById('cLevel').value}\nPhone: ${document.getElementById('cPhone').value}\nMessage: ${document.getElementById('cMsg').value}`);
+};
+document.getElementById('newsForm').onsubmit=e=>{
+ e.preventDefault();
+ document.getElementById('newsMsg').textContent='Thank you, you are subscribed.';
+ e.target.reset();
+};
+</script>
+</body>
+</html>
